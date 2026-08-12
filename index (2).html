@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prevenção de Perdas | LossGuard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#f3f5f9;
+    --surface:#ffffff;
+    --surface-alt:#eef1f6;
+    --ink:#11162b;
+    --ink-soft:#5b6472;
+    --ink-faint:#98a0ac;
+    --border:#e4e7ee;
+
+    --navy:#0f2b4d;
+    --navy-2:#173f6e;
+
+    --red:#d6455b;
+    --red-bg:#fbe9eb;
+    --amber:#d98e04;
+    --amber-bg:#fbf1db;
+    --green:#1f9d63;
+    --green-bg:#e2f5ec;
+    --blue:#2c6fbb;
+    --blue-bg:#e7f0fa;
+
+    --radius:16px;
+    --shadow:0 4px 18px rgba(15,43,77,.07);
+    --shadow-sm:0 2px 8px rgba(15,43,77,.05);
+
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:var(--font-body);
+    background:var(--bg);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+}
+
+::selection{
+    background:var(--navy);
+    color:#fff;
+}
+
+/* ===== HEADER ===== */
+
+.topbar{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:var(--surface);
+    border-bottom:1px solid var(--border);
+}
+
+.scanline{
+    height:3px;
+    width:100%;
+    background:linear-gradient(90deg,var(--navy) 0%,var(--blue) 25%,var(--green) 50%,var(--amber) 75%,var(--red) 100%);
+    background-size:200% 100%;
+    animation:scan 6s linear infinite;
+}
+
+@keyframes scan{
+    0%{background-position:0% 0;}
+    100%{background-position:200% 0;}
+}
+
+@media (prefers-reduced-motion: reduce){
+    .scanline{animation:none;}
+}
+
+.header{
+    padding:16px 35px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.agas-logo{
+    height:34px;
+    width:auto;
+    display:block;
+}
+
+.brand-divider{
+    width:1px;
+    height:28px;
+    background:var(--border);
+}
+
+.logo{
+    font-family:var(--font-display);
+    font-size:20px;
+    font-weight:700;
+    color:var(--navy);
+    letter-spacing:-.02em;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.logo .badge{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--red);
+    box-shadow:0 0 0 4px var(--red-bg);
+}
+
+.logo span{
+    color:var(--blue);
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.date{
+    color:var(--ink-soft);
+    font-size:13px;
+    text-transform:capitalize;
+}
+
+.btn{
+    border:none;
+    padding:11px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:14px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+
+.btn-blue{
+    background:var(--navy);
+    color:#fff;
+    box-shadow:0 3px 10px rgba(15,43,77,.25);
+}
+
+.btn-blue:hover{
+    background:var(--navy-2);
+    transform:translateY(-1px);
+}
+
+.btn-blue:active{
+    transform:translateY(0);
+}
+
+.btn svg{
+    width:16px;
+    height:16px;
+}
+
+/* ===== CONTAINER ===== */
+
+.container{
+    max-width:1450px;
+    margin:auto;
+    padding:34px 35px 60px;
+}
+
+.title-area{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:28px;
+    flex-wrap:wrap;
+    gap:16px;
+}
+
+.eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.08em;
+    color:var(--red);
+    text-transform:uppercase;
+    margin-bottom:8px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.eyebrow::before{
+    content:"";
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--red);
+}
+
+.title-area h1{
+    font-family:var(--font-display);
+    font-size:30px;
+    font-weight:700;
+    letter-spacing:-.02em;
+}
+
+.title-area p{
+    color:var(--ink-soft);
+    margin-top:6px;
+    font-size:14.5px;
+}
+
+/* ===== KPI ===== */
+
+.kpis{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:16px;
+    margin-bottom:22px;
+}
+
+.kpi{
+    position:relative;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:20px 20px 18px;
+    box-shadow:var(--shadow-sm);
+    overflow:hidden;
+    transition:box-shadow .2s ease, transform .2s ease;
+}
+
+.kpi:hover{
+    box-shadow:var(--shadow);
+    transform:translateY(-2px);
+}
+
+.kpi::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:3px;
+    background:var(--accent, var(--navy));
+}
+
+.kpi.is-red{ --accent:var(--red); }
+.kpi.is-amber{ --accent:var(--amber); }
+.kpi.is-blue{ --accent:var(--blue); }
+.kpi.is-green{ --accent:var(--green); }
+
+.kpi-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:14px;
+}
+
+.kpi-title{
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:.05em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+}
+
+.kpi-icon{
+    width:30px;
+    height:30px;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:color-mix(in srgb, var(--accent) 12%, white);
+    color:var(--accent);
+    flex-shrink:0;
+}
+
+.kpi-icon svg{
+    width:16px;
+    height:16px;
+}
+
+.kpi-value{
+    font-family:var(--font-mono);
+    font-size:24px;
+    font-weight:700;
+    color:var(--ink);
+    letter-spacing:-.01em;
+}
+
+.kpi-footer{
+    margin-top:8px;
+    font-size:12px;
+    color:var(--ink-faint);
+}
+
+/* ===== GRID ===== */
+
+.grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:18px;
+    margin-bottom:18px;
+}
+
+.card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px 24px;
+    box-shadow:var(--shadow-sm);
+}
+
+.card-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    gap:12px;
+}
+
+.card-title-left{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.card-icon{
+    width:28px;
+    height:28px;
+    border-radius:8px;
+    background:var(--surface-alt);
+    color:var(--navy);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+}
+
+.card-icon svg{
+    width:15px;
+    height:15px;
+}
+
+.card-title h2{
+    font-family:var(--font-display);
+    font-size:16px;
+    font-weight:600;
+    letter-spacing:-.01em;
+}
+
+.card-title .tag{
+    color:var(--ink-faint);
+    font-size:11.5px;
+    font-family:var(--font-mono);
+    background:var(--surface-alt);
+    padding:4px 9px;
+    border-radius:20px;
+    white-space:nowrap;
+}
+
+/* ===== BARRAS ===== */
+
+.bar-item{
+    margin-bottom:16px;
+}
+
+.bar-item:last-child{
+    margin-bottom:0;
+}
+
+.bar-header{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:7px;
+    font-size:13px;
+}
+
+.bar-header span{
+    color:var(--ink-soft);
+}
+
+.bar-header strong{
+    font-family:var(--font-mono);
+    color:var(--ink);
+    font-weight:600;
+    font-size:12.5px;
+}
+
+.bar-background{
+    width:100%;
+    height:8px;
+    background:var(--surface-alt);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.bar{
+    height:100%;
+    border-radius:20px;
+    transition:width .6s ease;
+}
+
+.bar-blue{ background:var(--blue); }
+.bar-red{ background:var(--red); }
+.bar-orange{ background:var(--amber); }
+.bar-green{ background:var(--green); }
+
+/* ===== DONUT ===== */
+
+.donut-area{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:32px;
+}
+
+.donut{
+    width:172px;
+    height:172px;
+    border-radius:50%;
+    background:
+        conic-gradient(
+            var(--red) 0% 36.86%,
+            var(--amber) 36.86% 64.50%,
+            var(--blue) 64.50% 87.27%,
+            var(--green) 87.27% 100%
+        );
+    position:relative;
+    flex-shrink:0;
+}
+
+.donut::after{
+    content:"";
+    position:absolute;
+    width:104px;
+    height:104px;
+    background:var(--surface);
+    border-radius:50%;
+    top:34px;
+    left:34px;
+    display:flex;
+}
+
+.donut-center{
+    position:absolute;
+    top:34px;
+    left:34px;
+    width:104px;
+    height:104px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.donut-center .n{
+    font-family:var(--font-mono);
+    font-weight:700;
+    font-size:15px;
+}
+
+.donut-center .l{
+    font-size:10px;
+    color:var(--ink-faint);
+    margin-top:2px;
+}
+
+.legend{
+    display:flex;
+    flex-direction:column;
+    gap:13px;
+    font-size:13px;
+}
+
+.legend-item{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.legend-color{
+    width:10px;
+    height:10px;
+    border-radius:3px;
+    flex-shrink:0;
+}
+
+.legend-item .amt{
+    font-family:var(--font-mono);
+    color:var(--ink-soft);
+    font-size:12px;
+    margin-left:auto;
+    padding-left:14px;
+}
+
+/* ===== EVOLUÇÃO ===== */
+
+.chart{
+    height:250px;
+    display:flex;
+    align-items:flex-end;
+    gap:16px;
+    border-bottom:1px solid var(--border);
+    padding:20px 6px 0;
+}
+
+.chart-column{
+    flex:1;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    align-items:center;
+    gap:8px;
+}
+
+.chart-value{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    color:var(--ink-soft);
+}
+
+.chart-bar{
+    width:46px;
+    max-width:70%;
+    background:linear-gradient(180deg,var(--navy-2),var(--navy));
+    border-radius:6px 6px 0 0;
+    transition:height .6s ease;
+}
+
+.chart-column:last-child .chart-bar{
+    background:linear-gradient(180deg,var(--red),#b83a4d);
+}
+
+.chart-label{
+    font-size:11.5px;
+    color:var(--ink-faint);
+    padding-bottom:8px;
+    font-weight:600;
+}
+
+/* ===== TABLE ===== */
+
+.table-card{
+    margin-top:18px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    text-align:left;
+    padding:12px 10px;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    border-bottom:1px solid var(--border);
+}
+
+td{
+    padding:14px 10px;
+    font-size:13.5px;
+    border-bottom:1px solid var(--surface-alt);
+    color:var(--ink);
+}
+
+tbody tr{
+    transition:background .15s ease;
+}
+
+tbody tr:hover{
+    background:var(--surface-alt);
+}
+
+tbody tr:last-child td{
+    border-bottom:none;
+}
+
+.status{
+    display:inline-block;
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.03em;
+}
+
+.status-alto{
+    color:var(--red);
+    background:var(--red-bg);
+}
+
+.status-medio{
+    color:var(--amber);
+    background:var(--amber-bg);
+}
+
+.status-baixo{
+    color:var(--green);
+    background:var(--green-bg);
+}
+
+/* ===== OCORRÊNCIA ===== */
+
+.form{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+}
+
+.form input,
+.form select{
+    width:100%;
+    padding:11px 12px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    outline:none;
+    font-family:var(--font-body);
+    font-size:14px;
+    color:var(--ink);
+    background:var(--surface);
+    transition:border-color .15s ease, box-shadow .15s ease;
+}
+
+.form input::placeholder{
+    color:var(--ink-faint);
+}
+
+.form input:focus,
+.form select:focus{
+    border-color:var(--navy);
+    box-shadow:0 0 0 3px rgba(15,43,77,.1);
+}
+
+.form label{
+    display:block;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.03em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin-bottom:6px;
+}
+
+.form-button{
+    margin-top:18px;
+}
+
+/* ===== RESPONSIVO ===== */
+
+@media(max-width:1100px){
+
+    .kpis{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:700px){
+
+    .header{
+        padding:14px 18px;
+    }
+
+    .container{
+        padding:20px 18px 50px;
+    }
+
+    .header-right{
+        display:none;
+    }
+
+    .agas-logo{
+        height:26px;
+    }
+
+    .title-area{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:14px;
+    }
+
+    .kpis{
+        grid-template-columns:1fr;
+    }
+
+    .form{
+        grid-template-columns:1fr;
+    }
+
+    .donut-area{
+        flex-direction:column;
+    }
+
+    .chart{
+        gap:8px;
+    }
+
+    .chart-bar{
+        width:26px;
+    }
+
+    table{
+        min-width:700px;
+    }
+
+    .table-wrapper{
+        overflow-x:auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="topbar">
+
+    <div class="scanline"></div>
+
+    <header class="header">
+
+        <div class="brand">
+            <img class="agas-logo" src="https://www.agas.com.br/comum/assets/images/logo.png" alt="AGAS - Associação Gaúcha de Supermercados">
+            <div class="brand-divider"></div>
+            <div class="logo">
+                <span class="badge"></span>
+                Loss<span>Guard</span>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="date" id="date"></div>
+
+            <button class="btn btn-blue" onclick="registrarPerda()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Registrar perda
+            </button>
+        </div>
+
+    </header>
+
+</div>
+
+
+<main class="container">
+
+<!-- TÍTULO -->
+
+<div class="title-area">
+
+    <div>
+        <div class="eyebrow">Monitoramento ativo</div>
+        <h1>Prevenção de Perdas</h1>
+
+        <p>
+            Dashboard estratégico para controle de perdas do supermercado
+        </p>
+    </div>
+
+</div>
+
+
+<!-- KPIs -->
+
+<section class="kpis">
+
+    <div class="kpi is-red">
+
+        <div class="kpi-top">
+            <div class="kpi-title">Perdas do mês</div>
+            <div class="kpi-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 9.5a2 2 0 0 1 2-1.5h1a2 2 0 1 1 0 4h-2a2 2 0 1 0 0 4h1a2 2 0 0 0 2-1.5"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
+            </div>
+        </div>
+
+        <div class="kpi-value">R$ 18.450</div>
+        <div class="kpi-footer">Valor acumulado</div>
+
+    </div>
+
+
+    <div class="kpi is-blue">
+
+        <div class="kpi-top">
+            <div class="kpi-title">Produtos vencidos</div>
+            <div class="kpi-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><path d="M8 15l3 3 5-6" stroke-width="1.8"/></svg>
+            </div>
+        </div>
+
+        <div class="kpi-value">R$ 4.200</div>
+        <div class="kpi-footer">22,8% das perdas</div>
+
+    </div>
+
+
+    <div class="kpi is-amber">
+
+        <div class="kpi-top">
+            <div class="kpi-title">Avarias</div>
+            <div class="kpi-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 16H3z"/><line x1="12" y1="9" x2="12" y2="14"/><circle cx="12" cy="17" r="0.5" fill="currentColor"/></svg>
+            </div>
+        </div>
+
+        <div class="kpi-value">R$ 5.100</div>
+        <div class="kpi-footer">27,6% das perdas</div>
+
+    </div>
+
+
+    <div class="kpi is-red">
+
+        <div class="kpi-top">
+            <div class="kpi-title">Furtos</div>
+            <div class="kpi-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3.5v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9v-5z"/><path d="M9.5 12l1.8 1.8L14.5 10" stroke-width="1.8"/></svg>
+            </div>
+        </div>
+
+        <div class="kpi-value">R$ 6.800</div>
+        <div class="kpi-footer">Principal motivo</div>
+
+    </div>
+
+
+    <div class="kpi is-green">
+
+        <div class="kpi-top">
+            <div class="kpi-title">Taxa de perdas</div>
+            <div class="kpi-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15a8 8 0 0 1 16 0"/><line x1="12" y1="15" x2="15.5" y2="10.5"/><circle cx="12" cy="15" r="1" fill="currentColor"/></svg>
+            </div>
+        </div>
+
+        <div class="kpi-value">1,72%</div>
+        <div class="kpi-footer">Meta: ≤ 2,00%</div>
+
+    </div>
+
+</section>
+
+
+<!-- GRÁFICOS -->
+
+<section class="grid">
+
+
+<!-- PERDAS POR SETOR -->
+
+<div class="card">
+
+    <div class="card-title">
+        <div class="card-title-left">
+            <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v10h16V9"/><path d="M9 19v-6h6v6"/></svg>
+            </div>
+            <h2>Perdas por setor</h2>
+        </div>
+        <span class="tag">Este mês</span>
+    </div>
+
+
+    <div class="bar-item">
+
+        <div class="bar-header">
+            <span>Hortifruti</span>
+            <strong>R$ 4.850</strong>
+        </div>
+
+        <div class="bar-background">
+            <div class="bar bar-green" style="width:100%"></div>
+        </div>
+
+    </div>
+
+
+    <div class="bar-item">
+
+        <div class="bar-header">
+            <span>Açougue</span>
+            <strong>R$ 4.100</strong>
+        </div>
+
+        <div class="bar-background">
+            <div class="bar bar-red" style="width:84%"></div>
+        </div>
+
+    </div>
+
+
+    <div class="bar-item">
+
+        <div class="bar-header">
+            <span>Frios e laticínios</span>
+            <strong>R$ 3.600</strong>
+        </div>
+
+        <div class="bar-background">
+            <div class="bar bar-blue" style="width:74%"></div>
+        </div>
+
+    </div>
+
+
+    <div class="bar-item">
+
+        <div class="bar-header">
+            <span>Mercearia</span>
+            <strong>R$ 3.150</strong>
+        </div>
+
+        <div class="bar-background">
+            <div class="bar bar-orange" style="width:65%"></div>
+        </div>
+
+    </div>
+
+
+    <div class="bar-item">
+
+        <div class="bar-header">
+            <span>Padaria</span>
+            <strong>R$ 750</strong>
+        </div>
+
+        <div class="bar-background">
+            <div class="bar bar-blue" style="width:16%"></div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- PERDAS POR MOTIVO -->
+
+<div class="card">
+
+    <div class="card-title">
+        <div class="card-title-left">
+            <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg>
+            </div>
+            <h2>Perdas por motivo</h2>
+        </div>
+        <span class="tag">Total: R$ 18.450</span>
+    </div>
+
+
+    <div class="donut-area">
+
+        <div class="donut">
+            <div class="donut-center">
+                <span class="n">R$ 18,4k</span>
+                <span class="l">total</span>
+            </div>
+        </div>
+
+
+        <div class="legend">
+
+            <div class="legend-item">
+                <div class="legend-color" style="background:var(--red)"></div>
+                Furtos
+                <span class="amt">R$ 6.800</span>
+            </div>
+
+            <div class="legend-item">
+                <div class="legend-color" style="background:var(--amber)"></div>
+                Avarias
+                <span class="amt">R$ 5.100</span>
+            </div>
+
+            <div class="legend-item">
+                <div class="legend-color" style="background:var(--blue)"></div>
+                Vencidos
+                <span class="amt">R$ 4.200</span>
+            </div>
+
+            <div class="legend-item">
+                <div class="legend-color" style="background:var(--green)"></div>
+                Erros operacionais
+                <span class="amt">R$ 2.350</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- EVOLUÇÃO + PRODUTOS -->
+
+<section class="grid">
+
+
+<!-- EVOLUÇÃO -->
+
+<div class="card">
+
+    <div class="card-title">
+        <div class="card-title-left">
+            <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 17 9 11 13 15 21 6"/><polyline points="14 6 21 6 21 13"/></svg>
+            </div>
+            <h2>Evolução mensal</h2>
+        </div>
+        <span class="tag">Últimos 6 meses</span>
+    </div>
+
+
+    <div class="chart">
+
+        <div class="chart-column">
+            <div class="chart-value">R$ 14.200</div>
+            <div class="chart-bar" style="height:70%"></div>
+            <div class="chart-label">Mar</div>
+        </div>
+
+        <div class="chart-column">
+            <div class="chart-value">R$ 15.800</div>
+            <div class="chart-bar" style="height:78%"></div>
+            <div class="chart-label">Abr</div>
+        </div>
+
+        <div class="chart-column">
+            <div class="chart-value">R$ 17.100</div>
+            <div class="chart-bar" style="height:84%"></div>
+            <div class="chart-label">Mai</div>
+        </div>
+
+        <div class="chart-column">
+            <div class="chart-value">R$ 16.400</div>
+            <div class="chart-bar" style="height:81%"></div>
+            <div class="chart-label">Jun</div>
+        </div>
+
+        <div class="chart-column">
+            <div class="chart-value">R$ 17.650</div>
+            <div class="chart-bar" style="height:87%"></div>
+            <div class="chart-label">Jul</div>
+        </div>
+
+        <div class="chart-column">
+            <div class="chart-value">R$ 18.450</div>
+            <div class="chart-bar" style="height:92%"></div>
+            <div class="chart-label">Ago</div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- PRODUTOS -->
+
+<div class="card">
+
+    <div class="card-title">
+        <div class="card-title-left">
+            <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+            </div>
+            <h2>Produtos com maior perda</h2>
+        </div>
+        <span class="tag">Top 5</span>
+    </div>
+
+
+    <div class="bar-item">
+        <div class="bar-header">
+            <span>Carne bovina</span>
+            <strong>R$ 2.180</strong>
+        </div>
+        <div class="bar-background">
+            <div class="bar bar-red" style="width:100%"></div>
+        </div>
+    </div>
+
+
+    <div class="bar-item">
+        <div class="bar-header">
+            <span>Queijo muçarela</span>
+            <strong>R$ 1.460</strong>
+        </div>
+        <div class="bar-background">
+            <div class="bar bar-orange" style="width:67%"></div>
+        </div>
+    </div>
+
+
+    <div class="bar-item">
+        <div class="bar-header">
+            <span>Tomate</span>
+            <strong>R$ 980</strong>
+        </div>
+        <div class="bar-background">
+            <div class="bar bar-green" style="width:45%"></div>
+        </div>
+    </div>
+
+
+    <div class="bar-item">
+        <div class="bar-header">
+            <span>Leite</span>
+            <strong>R$ 720</strong>
+        </div>
+        <div class="bar-background">
+            <div class="bar bar-blue" style="width:33%"></div>
+        </div>
+    </div>
+
+
+    <div class="bar-item">
+        <div class="bar-header">
+            <span>Frango</span>
+            <strong>R$ 610</strong>
+        </div>
+        <div class="bar-background">
+            <div class="bar bar-blue" style="width:28%"></div>
+        </div>
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- TABELA -->
+
+<section class="card table-card">
+
+    <div class="card-title">
+        <div class="card-title-left">
+            <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+            </div>
+            <h2>Detalhamento das perdas</h2>
+        </div>
+        <span class="tag">Produtos críticos</span>
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Produto</th>
+                    <th>Setor</th>
+                    <th>Motivo</th>
+                    <th>Valor</th>
+                    <th>Prioridade</th>
+                </tr>
+            </thead>
+
+
+            <tbody>
+
+                <tr>
+                    <td>Carne bovina</td>
+                    <td>Açougue</td>
+                    <td>Avaria</td>
+                    <td>R$ 2.180</td>
+                    <td><span class="status status-alto">ALTA</span></td>
+                </tr>
+
+                <tr>
+                    <td>Queijo muçarela</td>
+                    <td>Frios</td>
+                    <td>Vencimento</td>
+                    <td>R$ 1.460</td>
+                    <td><span class="status status-alto">ALTA</span></td>
+                </tr>
+
+                <tr>
+                    <td>Tomate</td>
+                    <td>Hortifruti</td>
+                    <td>Avaria</td>
+                    <td>R$ 980</td>
+                    <td><span class="status status-medio">MÉDIA</span></td>
+                </tr>
+
+                <tr>
+                    <td>Leite</td>
+                    <td>Frios</td>
+                    <td>Vencimento</td>
+                    <td>R$ 720</td>
+                    <td><span class="status status-baixo">BAIXA</span></td>
+                </tr>
+
+                <tr>
+                    <td>Frango</td>
+                    <td>Açougue</td>
+                    <td>Erro operacional</td>
+                    <td>R$ 610</td>
+                    <td><span class="status status-medio">MÉDIA</span></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- REGISTRAR OCORRÊNCIA -->
+
+<section class="card table-card" id="registro">
+
+    <div class="card-title">
+        <div class="card-title-left">
+            <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+            <h2>Registrar nova perda</h2>
+        </div>
+        <span class="tag">Controle operacional</span>
+    </div>
+
+
+    <div class="form">
+
+        <div>
+            <label>Produto</label>
+            <input type="text" id="produto" placeholder="Nome do produto">
+        </div>
+
+        <div>
+            <label>Setor</label>
+            <select id="setor">
+                <option>Hortifruti</option>
+                <option>Açougue</option>
+                <option>Frios e laticínios</option>
+                <option>Mercearia</option>
+                <option>Padaria</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Motivo</label>
+            <select id="motivo">
+                <option>Produto vencido</option>
+                <option>Avaria</option>
+                <option>Furto</option>
+                <option>Erro operacional</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Valor da perda</label>
+            <input type="number" id="valor" placeholder="R$ 0,00">
+        </div>
+
+    </div>
+
+
+    <div class="form-button">
+        <button class="btn btn-blue" onclick="salvarPerda()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Registrar ocorrência
+        </button>
+    </div>
+
+</section>
+
+</main>
+
+
+<script>
+
+/* DATA */
+
+const hoje = new Date();
+
+document.getElementById("date").innerText =
+    hoje.toLocaleDateString(
+        "pt-BR",
+        {
+            weekday:"long",
+            day:"2-digit",
+            month:"long",
+            year:"numeric"
+        }
+    );
+
+
+/* REGISTRAR PERDA */
+
+function registrarPerda(){
+
+    document
+        .getElementById("registro")
+        .scrollIntoView({
+            behavior:"smooth"
+        });
+
+}
+
+
+/* SALVAR PERDA */
+
+function salvarPerda(){
+
+    const produto =
+        document.getElementById("produto").value;
+
+    const setor =
+        document.getElementById("setor").value;
+
+    const motivo =
+        document.getElementById("motivo").value;
+
+    const valor =
+        document.getElementById("valor").value;
+
+
+    if(!produto || !valor){
+
+        alert(
+            "Informe o produto e o valor da perda."
+        );
+
+        return;
+
+    }
+
+
+    alert(
+        "Ocorrência registrada com sucesso!\n\n" +
+        "Produto: " + produto +
+        "\nSetor: " + setor +
+        "\nMotivo: " + motivo +
+        "\nValor: R$ " + valor
+    );
+
+
+    document.getElementById("produto").value="";
+    document.getElementById("valor").value="";
+
+}
+
+</script>
+
+</body>
+</html>
